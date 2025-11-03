@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Kode Konfirmasi</title>
+    <link rel="stylesheet" href="css/admin-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="admin-page">
+    <div class="admin-layout-wrapper">
+        <aside class="admin-sidebar">
+             <div class="sidebar-logo"> <img src="../assets/1.png" alt="Logo"> </div>
+            <ul class="sidebar-menu">
+                <li><a href="#"><i class="fas fa-key"></i> <span>Atur Ulang Kata Sandi Anda</span></a></li>
+                <li><a href="#" class="active"><i class="fas fa-envelope"></i> <span>Masukkan Kode Konfirmasi</span></a></li>
+                <li><a href="#"><i class="fas fa-lock"></i> <span>Buat Password Baru</span></a></li>
+            </ul>
+            <div class="sidebar-logout"> <a href="login-admin.html"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a> </div>
+        </aside>
+
+        <main class="admin-main-content">
+            <div class="reset-box">
+                 <div class="icon"><i class="fas fa-shield-alt"></i></div> <h2>Masukkan Kode Konfirmasi</h2>
+                <p>Lihat Gmail Anda Untuk Melihat Code</p>
+                <form action="password-baru-admin.html">
+                    <div class="otp-container">
+                        <input type="text" class="otp-input" maxlength="1" required>
+                        <input type="text" class="otp-input" maxlength="1" required>
+                        <input type="text" class="otp-input" maxlength="1" required>
+                        <input type="text" class="otp-input" maxlength="1" required>
+                    </div>
+                    <button type="submit" class="reset-btn">Selanjutnya</button>
+                </form>
+            </div>
+        </main>
+    </div>
+     <script>
+        // Copy script OTP dari catatan di form-style.css jika ingin dipakai
+    </script>
+</body>
+</html>

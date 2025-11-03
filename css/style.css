@@ -1,0 +1,1209 @@
+/* Import Poppins (Body/Keterbacaan) dan Inknut Antiqua (Judul/Karakter) */
+@import url('https://fonts.googleapis.com/css2?family=Inknut+Antiqua:wght@700&family=Poppins:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap');
+
+/* Variabel Warna untuk Konsistensi dan Perawatan Mudah */
+:root {
+    --color-primary: #1D4E89;      /* Biru Tua (Navbar, Aksen) */
+    --color-secondary: #002B5C;    /* Biru Gelap (Teks Utama, Footer) */
+    --color-light-bg: #EAF4FF;     /* Biru Sangat Muda (Background Seksi) */
+    --color-highlight: #4A90E2;    /* Biru Cerah (Hover/CTA) */
+    --color-quote-bg: #CDE4FF;     /* Background Kotak About */
+    --font-heading: 'Inknut Antiqua', serif;
+    --font-body: 'Poppins', sans-serif;
+}
+
+/* === GENERAL STYLES & LAYOUT === */
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: url('../assets/2.png') center/cover fixed no-repeat;
+  font-family: 'Inknut Antiqua', serif;
+  font-weight: 700;
+}
+
+.hero, .about {
+  background: transparent; /* Biar transparan ke body */
+}
+
+/* Headings Typography */
+h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    color: var(--color-secondary);
+}
+
+h2 {
+    font-size: 30px;
+    text-align: center;
+    margin-bottom: 40px;
+    position: relative;
+    text-transform: uppercase;
+}
+
+/* Garis bawah pada H2 */
+h2:after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: transparent;
+    margin: 10px auto 0;
+    border-radius: 5px;
+}
+
+/* Tombol CTA Dasar */
+.cta-button {
+    text-decoration: none;
+    padding: 8px 18px;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+.cta-button.primary {
+    background-color: var(--color-highlight);
+    color: white;
+    border: 2px solid var(--color-highlight);
+}
+.cta-button.primary:hover {
+    background-color: #2D6CB9; /* Sedikit lebih gelap */
+    border-color: #2D6CB9;
+}
+
+
+/* === 1. NAVBAR === */
+.navbar {
+    background-color: var(--color-primary);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    height: 80px;
+    color: white;
+    box-sizing: border-box;
+    z-index: 1000;
+}
+
+.navbar.sticky {
+    position: sticky;
+    top: 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.logo img {
+    height: 60px; 
+    object-fit: contain;
+}
+
+.navbar nav {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 40px; 
+    margin: 0;
+    padding: 0;
+    align-items: center;
+}
+
+.navbar ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600; 
+    padding: 5px 0;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.navbar ul li a:after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background: white;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    transition: width 0.3s ease;
+}
+
+.navbar ul li a:hover:after,
+.navbar ul li a.active:after {
+    width: 100%;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.notif-icon img {
+    width: 28px;
+    height: 28px;
+    filter: brightness(0) invert(1);
+    transition: transform 0.2s ease;
+}
+.notif-icon img:hover {
+    transform: scale(1.1);
+}
+
+/* ... (di bawah style .notif-icon) ... */
+
+/* === Style untuk Dropdown PROFIL === */
+.navbar ul li.dropdown-parent {
+    position: relative; /* Anchor untuk dropdown */
+}
+
+/* Biar underline di PROFIL tetap ada saat hover dropdown */
+.navbar ul li.dropdown-parent a.active:after {
+    width: 100%;
+}
+
+.dropdown-menu {
+    display: none; /* 1. Sembunyi by default */
+    position: absolute;
+    top: 130%; /* Jarak dari link 'PROFIL' */
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--color-quote-bg); /* Warna biru muda (dari wireframe) */
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    list-style: none;
+    padding: 10px 0;
+    margin: 0;
+    min-width: 240px; /* Lebar box dropdown */
+    z-index: 1001; /* Tampil di atas konten lain */
+}
+
+/* 2. Tampilkan dropdown saat parent-nya di-hover */
+/* === FIX DROPDOWN - Ganti style dropdown yang lama === */
+
+/* Hapus/comment style dropdown yang lama, ganti dengan ini: */
+
+.navbar ul li.dropdown-parent {
+    position: relative; 
+}
+
+/* Underline tetap muncul di PROFIL pas hover dropdown */
+.navbar ul li.dropdown-parent:hover > a:after {
+    width: 100%;
+}
+
+.dropdown-menu {
+    display: none; 
+    position: absolute;
+    top: 100%; /* Muncul tepat di bawah link PROFIL */
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--color-quote-bg); 
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    list-style: none;
+    padding: 10px 0;
+    margin: 0;
+    margin-top: 10px; /* Jarak dari navbar */
+    min-width: 200px; 
+    z-index: 1001; 
+}
+
+/* Tampilkan dropdown HANYA saat parent-nya di-hover */
+.navbar ul li.dropdown-parent:hover > .dropdown-menu {
+    display: block;
+}
+
+.dropdown-menu li {
+    padding: 0;
+    margin: 0;
+}
+
+.dropdown-menu li a {
+    color: var(--color-secondary); 
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+    padding: 12px 20px;
+    display: block;
+    white-space: nowrap; 
+    transition: background-color 0.2s ease;
+}
+
+/* Hapus underline effect dari nav utama di dropdown */
+.dropdown-menu li a:after {
+    display: none !important;
+}
+
+.dropdown-menu li a:hover {
+    background-color: rgba(255, 255, 255, 0.5);
+    color: var(--color-primary);
+}
+
+/* Style untuk link dropdown yang sedang aktif */
+.dropdown-menu li a.active-sub {
+    background-color: var(--color-secondary);
+    color: white !important; 
+}
+
+
+/* === 2. MAIN HEADER (HERO TEXT BARU) === */
+.main-header {
+    padding: 50px 20px; 
+    text-align: center;
+    background-color: transparent; 
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); 
+}
+
+.main-header .header-text {
+    margin-bottom: 25px;
+}
+
+.main-header .main-title {
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin: 0 0 10px 0;
+    line-height: 1.2;
+}
+
+.main-header .subtitle {
+    font-family: var(--font-body);
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--color-secondary);
+    margin: 0;
+}
+
+.cta-button.hero-cta {
+    font-size: 20px;
+    padding: 12px 30px;
+    background-color: var(--color-highlight);
+    border: 2px solid var(--color-highlight);
+    color: white;
+    text-transform: uppercase;
+    display: inline-block;
+}
+.cta-button.hero-cta:hover {
+    background-color: #2D6CB9;
+    border-color: #2D6CB9;
+    transform: translateY(-2px);
+}
+
+
+/* === 3. SLIDER === */
+.slider {
+    position: relative;
+    width: 100%;
+    height: 550px; 
+    overflow: hidden;
+}
+
+.slides {
+    display: flex;
+    transition: transform 0.8s ease-in-out;
+    height: 100%;
+}
+
+.slide {
+    min-width: 100%;
+    height: 100%;
+    flex-shrink: 0;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(1.0); /* Tanpa overlay gelap */
+}
+
+/* Tombol panah */
+.prev, .next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0,0,0,0.5);
+    color: white;
+    border: none;
+    font-size: 30px;
+    padding: 10px 18px;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+.prev:hover, .next:hover {
+    background-color: rgba(0,0,0,0.8);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.prev { left: 20px; }
+.next { right: 20px; }
+
+/* === 4. ABOUT SECTION === */
+.about {
+    padding: 10px 10px; 
+    text-align: center;
+}
+
+.info-box {
+    background: var(--color-quote-bg);
+    border-radius: 15px; 
+    padding: 40px 60px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    border: none;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Ini class khusus untuk kotak yg ADA LOGO di belakang */
+.info-box.info-box-berlogo {
+  position: relative; /* Diperlukan untuk lapisan di bawah */
+  overflow: hidden;   
+}
+
+/* Ini adalah lapisan yg jadi LOGO-nya */
+.info-box.info-box-berlogo::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1; /* Taruh di belakang teks */
+
+  /* Ini gambar logonya */
+  background: url('../assets/lope.png') center/contain no-repeat;
+  
+  /* === INI UNTUK TRANSPARANSI GAMBAR === */
+  /* Ubah 0.3 jadi 1.0 (normal) atau 0.1 (hampir hilang) */
+  opacity: 0.3; 
+}
+
+/* Ini untuk memastikan TEKS tetap di DEPAN logo */
+.info-box.info-box-berlogo .about-quote {
+  position: relative; /* Pastikan teks punya 'stacking context' */
+  z-index: 2; /* Taruh di depan logo (yg z-index: 1) */
+}
+
+.about-quote {
+    color: var(--color-secondary);
+    font-size: 18px;
+    line-height: 1.8;
+    text-align: center; 
+    font-weight: 400;
+    margin: 0;
+    font-style: italic;
+}
+
+
+/* === 5. GALLERY SECTION === */
+.gallery-section {
+    padding: 10px 20px;
+    background-color: transparent;
+}
+
+.gallery-grid {
+    display: grid; 
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 20px; 
+}
+
+.gallery-item {
+    display: none; /* Sembunyikan default, akan ditampilkan via JS */
+    overflow: hidden;
+    border-radius: 10px; 
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+/* Tampilkan HANYA item yg punya class 'active-page' */
+.gallery-item.active-page {
+    display: block;
+}
+
+.gallery-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.gallery-item img {
+    width: 100%; 
+    height: 250px; 
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+.gallery-item img:hover {
+    transform: scale(1.05);
+}
+
+/* === STYLE UNTUK POPUP GALLERY === */
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 2000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    /* Sembunyikan dulu */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease;
+}
+
+/* Munculkan saat di-klik (saat URL hash-nya #popup-1) */
+.popup-overlay:target {
+    opacity: 1;
+    visibility: visible;
+}
+
+.popup-content {
+    position: relative;
+    background: white;
+    padding: 10px;
+    border-radius: 5px;
+    max-width: 80vw;
+    max-height: 80vh;
+}
+
+.popup-content img {
+    max-width: 100%;
+    max-height: 80vh; /* Pastikan gambar tidak ketinggian */
+    display: block;
+}
+
+.popup-close {
+    position: absolute;
+    top: -15px;
+    right: -15px;
+    background: var(--color-highlight);
+    color: white;
+    text-decoration: none;
+    font-size: 24px;
+    width: 35px;
+    height: 35px;
+    line-height: 35px;
+    text-align: center;
+    border-radius: 50%;
+    font-weight: bold;
+}
+.popup-close:hover {
+    background: var(--color-secondary);
+}
+
+/* Pagination */
+.pagination {
+    text-align: center; 
+    margin-top: 40px;
+}
+
+.pagination a {
+    text-decoration: none;
+    font-family: var(--font-body);
+    font-weight: 600;
+    padding: 8px 15px;
+    border: 1px solid var(--color-secondary);
+    border-radius: 5px;
+    margin: 0 3px;
+    transition: all 0.2s ease;
+}
+
+.pagination a.active,
+.pagination a.page-num:hover {
+    background-color: var(--color-highlight);
+    color: white;
+    border-color: var(--color-highlight);
+}
+
+.pagination a.page-btn {
+    border: none;
+    background: none;
+    color: var(--color-secondary);
+    font-weight: 700;
+}
+
+.pagination a.page-btn:hover {
+    color: var(--color-highlight);
+    text-decoration: underline;
+}
+
+
+/* === 7. PAVILIUN SECTION === */
+.paviliun-section {
+    padding: 20px 20px;
+    background-color: transparent;
+}
+
+.paviliun-header {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 50px;
+}
+
+
+.paviliun-item {
+    background-color: #FFFFFF;
+    border: 1px solid #ddd; 
+    border-radius: 10px; 
+    overflow: hidden;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.paviliun-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.paviliun-item img {
+    width: 100%;
+    height: 220px; 
+    object-fit: cover;
+    display: block;
+}
+
+.paviliun-item p {
+    padding: 15px;
+    color: var(--color-primary);
+    font-weight: 600;
+    font-size: 18px;
+    text-transform: uppercase;
+    margin: 0;
+    border-top: 1px solid #eee;
+}
+
+
+/* === 8. CTA BANNER === */
+.cta-banner {
+    background-color: transparent;
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.cta-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.cta-button.hero-cta {
+    background-color: transparent; /* HAPUS background biru di tombol */
+    border: none;
+    padding: 0; /* Hapus padding tombol */
+}
+
+.cta-button.hero-cta:hover {
+    background-color: transparent; /* Hapus hover juga */
+    border-color: transparent;
+    transform: translateY(-2px);
+}
+
+.cta-button.hero-cta img {
+    max-width: 350px; /* Atur ukuran logo di sini */
+    height: auto;
+}
+
+.cta-message {
+    color: var(--color-secondary); /* Ubah jadi biru tua */
+    font-size: 22px;
+    font-weight: 600; /* Tebalkan sedikit */
+    margin-bottom: 20px;
+}
+
+.contact-info a {
+    color: var(--color-secondary); /* Ubah jadi biru tua */
+    text-decoration: none;
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0 20px;
+    transition: color 0.3s ease;
+}
+.contact-info a i {
+    margin-right: 10px;
+    color: var(--color-highlight);
+}
+.contact-info a:hover {
+    color: var(--color-highlight);
+}
+
+
+/* === 9. FOOTER === */
+footer {
+    background-color: var(--color-secondary); 
+    color: #f0f0f0;
+    padding: 50px 40px 20px;
+    font-weight: 400;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+    margin-bottom: 30px;
+}
+
+.address, .hours, .socials {
+    flex: 1;
+}
+
+footer h4 {
+    color: white;
+    font-family: var(--font-body);
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    border-bottom: 2px solid var(--color-primary);
+    padding-bottom: 5px;
+}
+
+footer p {
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0 0 10px 0;
+}
+.address i {
+    margin-right: 8px;
+}
+
+.hours-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+    font-size: 14px;
+}
+
+.socials {
+    text-align: left; 
+}
+
+.socials a {
+    margin-right: 15px;
+}
+
+.socials img {
+    width: 32px;
+    height: 32px;
+    border-radius: 5px;
+    vertical-align: middle;
+}
+.socials .wa-icon i {
+    font-size: 32px;
+    color: white;
+}
+
+.footer-bottom {
+    text-align: center;
+    font-size: 12px;
+    font-weight: 300;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2); 
+    margin: 0;
+}
+
+
+/* === MEDIA QUERIES (RESPONSIVE DESIGN) === */
+/* Tablet & Layar Menengah (Maksimal 992px) */
+@media (max-width: 992px) {
+    .navbar {
+        padding: 0 20px;
+    }
+    .navbar ul {
+        gap: 20px;
+    }
+    .main-header .main-title {
+        font-size: 40px;
+    }
+    .value-prop {
+        flex-direction: column;
+        gap: 30px;
+        padding: 40px 20px;
+    }
+    .gallery-grid, .paviliun-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .footer-content {
+        flex-direction: column;
+    }
+    .about .info-box {
+        padding: 30px 40px;
+    }
+}
+
+/* Mobile Kecil (Maksimal 576px) */
+@media (max-width: 576px) {
+    .navbar {
+        height: auto;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 10px 20px;
+    }
+    .navbar nav {
+        order: 3;
+        flex-basis: 100%;
+        margin-top: 10px;
+    }
+    .navbar ul {
+        gap: 10px;
+        justify-content: center;
+    }
+    .nav-actions {
+        order: 2;
+    }
+    
+    .main-header .main-title {
+        font-size: 28px;
+    }
+    .main-header .subtitle {
+        font-size: 16px;
+    }
+    .slider {
+        height: 300px;
+    }
+    .gallery-grid, .paviliun-grid {
+        grid-template-columns: 1fr;
+    }
+    .contact-info a {
+        font-size: 20px;
+        display: block;
+        margin: 10px 0;
+    }
+    .cta-message {
+        font-size: 18px;
+    }
+}
+
+
+/* === PENAMBAHAN: Style untuk CTA === */
+.cta {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.cta p {
+  color: #002b5c;
+  font-size: 22px;
+  line-height: 1.6;
+  font-weight: 500;
+  margin: 0;
+}
+
+.cta strong {
+  font-weight: 800; /* Bikin lebih tebal dari default */
+}
+
+/* CTA (Informasi) */
+.cta {
+    text-align: center;
+    padding: 40px 80px;
+}
+.cta p {
+    font-size: 20px;
+    color: #002b5c;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+
+/* ========================
+   STYLE UNTUK PROFIL.HTML
+   ======================== */
+
+/* Wrapper umum untuk padding halaman profil */
+.profile-content-section {
+    display: none; /* Sembunyikan semua section by default */
+    padding: 50px 80px;
+    justify-content: center;
+    align-items: center;
+}
+
+.profile-content-section.active-section {
+    display: flex; 
+}
+
+/* Style untuk link sub-nav yang sedang aktif */
+.sub-nav ul li a.active {
+    background-color: var(--color-secondary);
+    color: white;
+}
+
+/* Container untuk konten (Sejarah, Fasilitas) */
+.profile-container {
+    background-color: rgba(255, 255, 255, 0.9); /* Latar putih semi-transparan */
+    padding: 40px 50px;
+    border-radius: 10px;
+    max-width: 1200px;
+    width: 100%;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    color: #002b5c;
+    font-weight: 500;
+}
+
+.profile-container h2 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.profile-container h3 {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+.profile-container p {
+    font-size: 18px;
+    line-height: 1.8;
+    text-align: justify;
+    margin-bottom: 20px;
+}
+
+.profile-main-image {
+    width: 100%;
+    max-width: 600px;
+    display: block;
+    margin: 20px auto 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Helper class untuk judul tengah */
+.text-center {
+    text-align: center;
+    margin-bottom: 30px; /* Jarak ekstra untuk judul tengah */
+}
+
+/* Khusus Bagian Visi Misi */
+.visi-misi-bg {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: #002b5c;
+    text-align: center;
+}
+
+.visi-misi-container {
+    max-width: 900px;
+}
+
+.visi-misi-bg h2 {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.visi-misi-bg p {
+    font-size: 20px;
+    line-height: 1.8;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.visi-misi-bg .motto-text {
+    font-size: 24px;
+    font-style: italic;
+    font-weight: 600;
+}
+
+.visi-misi-bg ol {
+    list-style: none;
+    padding-left: 0;
+    text-align: left;
+    display: inline-block; /* Agar list ter-center */
+    margin-top: 20px;
+}
+
+.visi-misi-bg ol li {
+    font-size: 18px;
+    line-height: 1.9;
+    font-weight: 500;
+    margin-bottom: 15px;
+    padding-left: 35px; /* Ruang untuk nomor */
+    position: relative;
+}
+
+.visi-misi-bg ol li::before {
+    content: counter(list-item) ".";
+    counter-increment: list-item;
+    position: absolute;
+    left: 0;
+    font-weight: 700;
+    color: #002b5c;
+    font-size: 20px;
+}
+
+.divider {
+    border: 0;
+    height: 2px;
+    background: #002b5c;
+    max-width: 150px;
+    margin: 30px auto;
+    opacity: 0.5;
+}
+
+
+/* Khusus Bagian Fasilitas */
+.fasilitas-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 2 kolom */
+    gap: 40px 30px; /* Jarak baris dan kolom */
+}
+
+.fasilitas-item {
+    display: flex;
+    align-items: flex-start; /* Teks rata atas */
+    gap: 20px;
+}
+
+.fasilitas-item img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+    flex-shrink: 0; /* Agar gambar tidak mengecil */
+}
+
+.fasilitas-text h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-top: 0;
+    margin-bottom: 8px;
+}
+
+.fasilitas-text p {
+    font-size: 16px;
+    line-height: 1.7;
+    text-align: justify;
+    margin: 0;
+}
+
+
+/* Khusus Bagian Persyaratan (di dalam .info-box) */
+.syarat-list {
+    list-style: decimal; /* Tampilkan nomor */
+    padding-left: 25px; /* Kasih jarak dari kiri */
+    font-size: 18px;
+    line-height: 2.0; /* Kasih jarak antar baris */
+    font-weight: 500;
+    color: #002b5c;
+}
+
+.syarat-list li {
+    margin-bottom: 10px; /* Jarak antar poin */
+    padding-left: 10px; /* Jarak nomor ke teks */
+}
+
+
+/* ========================
+   RESPONSIVE (Mobile)
+   ======================== */
+
+@media (max-width: 992px) {
+    /* Padding untuk tablet */
+    .profile-content-section {
+        padding: 40px 40px;
+    }
+
+    .sub-nav ul {
+        gap: 15px;
+        flex-wrap: wrap; /* Biar bisa wrap di mobile */
+    }
+
+    .sub-nav ul li a {
+        font-size: 14px;
+        padding: 8px 10px;
+    }
+
+    /* Fasilitas jadi 1 kolom di tablet */
+    .fasilitas-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Padding untuk mobile */
+    .profile-content-section {
+        padding: 30px 20px;
+    }
+
+    .profile-container {
+        padding: 30px 25px;
+    }
+
+    .profile-container h2,
+    .visi-misi-bg h2 {
+        font-size: 24px;
+    }
+    
+    .profile-container h3 {
+        font-size: 20px;
+    }
+
+    .profile-container p,
+    .visi-misi-bg p,
+    .visi-misi-bg ol li,
+    .syarat-list {
+        font-size: 16px;
+        line-height: 1.7;
+    }
+
+    .fasilitas-item {
+        flex-direction: column; /* Tumpuk gambar dan teks */
+        gap: 15px;
+    }
+
+    .fasilitas-item img {
+        width: 100%;
+        height: 200px; /* Gambar jadi lebih besar */
+    }
+}
+
+/* ========================
+   STYLE UNTUK DONASI.HTML
+   ======================== */
+
+.donasi-title {
+    text-align: center;
+    color: #002b5c;
+    padding: 50px 20px 0;
+}
+
+.donasi-title h1 {
+    font-size: 60px; /* Sesuaikan ukuran font jika perlu */
+    font-weight: 800;
+    margin: 0;
+}
+
+.donasi-title p {
+    font-size: 24px;
+    font-weight: 500;
+    margin-top: 10px;
+}
+
+.donasi-banner {
+    text-align: center;
+    padding: 20px;
+}
+
+.donasi-banner img {
+    max-width: 600px; /* Sesuaikan ukuran gambar */
+    width: 100%;
+    height: auto;
+}
+
+/* Wrapper untuk konten donasi */
+.donasi-content {
+    max-width: 900px;
+    margin: 20px auto 60px;
+    background-color: #ffffff; /* Latar putih polos */
+    padding: 40px 50px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    color: #002b5c;
+}
+
+.donasi-content p {
+    font-size: 18px;
+    line-height: 1.8;
+    font-weight: 500;
+    text-align: justify;
+}
+
+.donasi-content ul {
+    list-style: disc; /* Poin standar */
+    padding-left: 30px;
+    margin: 20px 0;
+    font-size: 18px;
+    line-height: 1.8;
+    font-weight: 500;
+}
+
+.donasi-content li {
+    margin-bottom: 10px;
+}
+
+.donasi-buttons {
+    text-align: left;
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column; /* Tombol tersusun ke bawah */
+    align-items: flex-start; /* Tombol rata kiri */
+    gap: 15px;
+}
+
+.btn-donasi {
+    background-color: #1D4E89;
+    color: white;
+    text-decoration: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 16px;
+    font-family: 'Inknut Antiqua', serif;
+    transition: background-color 0.2s ease;
+}
+
+.btn-donasi:hover {
+    background-color: #002b5c;
+}
+
+/* DROPDOWN NAVBAR */
+.navbar ul li {
+  position: relative;
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: #ffffff;
+  padding: 8px 0;
+  min-width: 170px;
+  border-radius: 6px;
+  box-shadow: 0px 4px 12px rgba(0,0,0,0.12);
+  z-index: 99;
+}
+
+.dropdown-menu li {
+  width: 100%;
+}
+
+.dropdown-menu li a {
+  display: block;
+  padding: 10px 16px;
+  font-size: 14px;
+  color: #333;
+  text-transform: none;
+}
+
+.dropdown-menu li a:hover,
+.dropdown-menu li a.active-sub {
+  background-color: #007bff;
+  color: #fff !important;
+  border-radius: 5px;
+}
+
+.dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+/* Active state section switching */
+.profile-content-section {
+  display: none;
+}
+.active-section {
+  display: block;
+}

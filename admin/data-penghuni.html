@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Data Penghuni Panti</title>
+    <link rel="stylesheet" href="css/admin-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="admin-page">
+    <div class="admin-layout-wrapper">
+        <aside class="admin-sidebar">
+            <div class="sidebar-logo">
+                <img src="../assets/1.png" alt="Logo Panti Wredha"> </div>
+            <ul class="sidebar-menu">
+                <li>
+                    <a href="dashboard-admin.html"><i class="fas fa-tachometer-alt"></i> <span>Dashboard</span></a>
+                </li>
+                <li class="has-submenu open"> <a href="#" class="active"><i class="fas fa-users"></i> <span>Manajemen Data Penghuni</span> <i class="fas fa-chevron-down arrow"></i></a>
+                    <ul class="submenu">
+                        <li><a href="data-penghuni.html" class="active-sub">Data Penghuni Panti</a></li> <li><a href="tambah-penghuni.html">Tambah Data Penghuni Baru</a></li>
+                    </ul>
+                </li>
+                <li class="has-submenu">
+                    <a href="#"><i class="fas fa-hand-holding-heart"></i> <span>Manajemen Distribusi Donasi</span> <i class="fas fa-chevron-down arrow"></i></a>
+                     <ul class="submenu">
+                        <li><a href="#">Riwayat Distribusi Donasi</a></li>
+                        <li><a href="#">Tambah Data Donasi</a></li>
+                        <li><a href="#">Laporan Distribusi</a></li>
+                    </ul>
+                </li>
+                 <li class="has-submenu">
+                    <a href="#"><i class="fas fa-pills"></i> <span>Manajemen Obat-Obatan</span> <i class="fas fa-chevron-down arrow"></i></a>
+                     <ul class="submenu">
+                        <li><a href="#">Data Obat-Obatan</a></li>
+                        <li><a href="#">Tambah Stok Obat</a></li>
+                        <li><a href="#">Ambil Stok Obat</a></li>
+                    </ul>
+                </li>
+            </ul>
+            <div class="sidebar-logout">
+                <a href="login-admin.html"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a>
+            </div>
+        </aside>
+
+        <div class="admin-main-area">
+            <header class="admin-header">
+                 <div class="search-bar">
+                    <input type="text" placeholder="Search Text">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+                <div class="header-actions">
+                    <button class="icon-button notification-button"> <i class="fas fa-bell"></i> </button>
+                    <div class="user-profile">
+                        <span>Hai, Muhammad Zaenal!</span> <img src="../assets/images/profile-placeholder.png" alt="User Avatar"> </div>
+                </div>
+            </header>
+
+            <main class="admin-main-content">
+                <div class="content-title">
+                    <h3>Data Penghuni Panti Wredha "Budi Dharma Kasih" Purbalingga</h3>
+                </div>
+
+                <div class="content-box">
+                    <div class="table-toolbar">
+                        <div class="search-filter-bar">
+                            <input type="text" placeholder="Cari Berdasarkan Nama, NIK, atau Paviliun">
+                            <button class="btn-search">Cari</button>
+                        </div>
+                        <a href="#" class="see-all-link">SEE ALL</a>
+                    </div>
+
+                    <div class="message-box success" style="display: none;">
+                        Berhasil Menambah Data penghuni baru panti!!!!!
+                    </div>
+                     <div class="message-box edit-success" style="display: none;">
+                        Data Berhasil di EDIT!!!
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>NIK</th>
+                                    <th>Nama</th>
+                                    <th>TTL</th>
+                                    <th>Kota Asal</th>
+                                    <th>Tahun Masuk</th>
+                                    <th>Paviliun</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1203000001</td>
+                                    <td>Arifin</td>
+                                    <td>MAJENANG, 25/05/1957</td>
+                                    <td>PURWOKERTO</td>
+                                    <td>02/06/2024</td>
+                                    <td>BOUGENVILLE 1</td>
+                                    <td class="action-icons">
+                                        <a href="#" class="action-detail" data-id="1" title="Lihat Detail"><i class="fas fa-eye"></i></a>
+                                        <a href="#" class="action-edit" data-id="1" title="Edit Data"><i class="fas fa-edit"></i></a>
+                                        </td>
+                                </tr>
+                                <tr>
+                                    <td>1203000002</td>
+                                    <td>KRISANTI JAHJA</td>
+                                    <td>SEMARANG, 30/11/1942</td>
+                                    <td>JAKARTA</td>
+                                    <td>19/08/2024</td>
+                                    <td>BETHESDA</td>
+                                     <td class="action-icons">
+                                        <a href="#" class="action-detail" data-id="2" title="Lihat Detail"><i class="fas fa-eye"></i></a>
+                                        <a href="#" class="action-edit" data-id="2" title="Edit Data"><i class="fas fa-edit"></i></a>
+                                    </td>
+                                </tr>
+                                 <tr>
+                                    <td>1203000003</td>
+                                    <td>LISTIATI</td>
+                                    <td>BANYUMAS, 10/04/1936</td>
+                                    <td>PURWOKERTO</td>
+                                    <td>05/02/2019</td>
+                                    <td>SNEEK</td>
+                                     <td class="action-icons">
+                                        <a href="#" class="action-detail" data-id="3" title="Lihat Detail"><i class="fas fa-eye"></i></a>
+                                        <a href="#" class="action-edit" data-id="3" title="Edit Data"><i class="fas fa-edit"></i></a>
+                                    </td>
+                                </tr>
+                                 <tr>
+                                    <td>1203000004</td>
+                                    <td>HARYATI</td>
+                                    <td>PEMALANG, 31/12/1993</td>
+                                    <td>PURWOKERTO</td>
+                                    <td>01/04/2015</td>
+                                    <td>SNEEK</td>
+                                     <td class="action-icons">
+                                        <a href="#" class="action-detail" data-id="4" title="Lihat Detail"><i class="fas fa-eye"></i></a>
+                                        <a href="#" class="action-edit" data-id="4" title="Edit Data"><i class="fas fa-edit"></i></a>
+                                    </td>
+                                </tr>
+                                 <tr>
+                                    <td>1203000005</td>
+                                    <td>SRI EKAWATI</td>
+                                    <td>CILACAP, 23 APRIL 1946</td>
+                                    <td>PURWOKERTO</td>
+                                    <td>31/05/2016</td>
+                                    <td>SNEEK</td>
+                                     <td class="action-icons">
+                                        <a href="#" class="action-detail" data-id="5" title="Lihat Detail"><i class="fas fa-eye"></i></a>
+                                        <a href="#" class="action-edit" data-id="5" title="Edit Data"><i class="fas fa-edit"></i></a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>1203000006</td>
+                                    <td>LUCIA WATI SENIMAN</td>
+                                    <td>PURWOKERTO, 15/04/1958</td>
+                                    <td>PURWOKERTO</td>
+                                    <td>06/10/2023</td>
+                                    <td>SNEEK</td>
+                                     <td class="action-icons">
+                                        <a href="#" class="action-detail" data-id="6" title="Lihat Detail"><i class="fas fa-eye"></i></a>
+                                        <a href="#" class="action-edit" data-id="6" title="Edit Data"><i class="fas fa-edit"></i></a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>1203000007</td>
+                                    <td>TITIN SUPRIHATIN</td>
+                                    <td>PURWOKERTO, 20/08/1965</td>
+                                    <td>PURWOKERTO</td>
+                                    <td>17/12/2023</td>
+                                    <td>SNEEK</td>
+                                     <td class="action-icons">
+                                        <a href="#" class="action-detail" data-id="7" title="Lihat Detail"><i class="fas fa-eye"></i></a>
+                                        <a href="#" class="action-edit" data-id="7" title="Edit Data"><i class="fas fa-edit"></i></a>
+                                    </td>
+                                </tr>
+                                </tbody>
+                        </table>
+                    </div> <div class="pagination-controls">
+                        <a href="#" class="page-arrow disabled"><i class="fas fa-chevron-left"></i></a>
+                        <a href="#" class="page-number active">1</a>
+                        <a href="#" class="page-number">2</a>
+                        <a href="#" class="page-arrow"><i class="fas fa-chevron-right"></i></a>
+                    </div>
+                </div> </main> </div> </div> <div class="modal-overlay" id="detail-modal-overlay" style="display: none;">
+        <div class="modal-content detail-modal">
+            <button class="modal-close-btn"><i class="fas fa-times"></i></button>
+            <div class="modal-header">
+                <div class="modal-photo-placeholder">
+                     <i class="fas fa-camera"></i>
+                     </div>
+            </div>
+            <div class="modal-body">
+                <ul class="detail-list">
+                    <li><strong>NIK :</strong> <span id="detail-nik"></span></li>
+                    <li><strong>Nama Lengkap :</strong> <span id="detail-nama"></span></li>
+                    <li><strong>Agama :</strong> <span id="detail-agama"></span></li>
+                    <li><strong>Tempat Tanggal Lahir :</strong> <span id="detail-ttl"></span></li>
+                    <li><strong>Alamat :</strong> <span id="detail-alamat"></span></li>
+                    <li><strong>Jenis Kelamin :</strong> <span id="detail-jk"></span></li>
+                    <li><strong>Status Perkawinan :</strong> <span id="detail-status"></span></li>
+                    <li><strong>Nomor Penanggung Jawab:</strong> <span id="detail-pj"></span></li>
+                    <li><strong>Alamat Kontak Darurat :</strong> <span id="detail-kontak-darurat"></span></li>
+                    <li><strong>Riwayat Penyakit :</strong> <span id="detail-penyakit"></span></li>
+                    <li><strong>Alergi :</strong> <span id="detail-alergi"></span></li>
+                    <li><strong>Kebutuhan Khusus :</strong> <span id="detail-kebutuhan"></span></li>
+                    <li><strong>Obat Dikonsumsi :</strong> <span id="detail-obat"></span></li>
+                </ul>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-action-btn btn-secondary close-modal-btn">Kembali</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="edit-modal-overlay" style="display: none;">
+        <div class="modal-content edit-modal">
+             <button class="modal-close-btn"><i class="fas fa-times"></i></button>
+            <div class="modal-header">
+                 <div class="modal-photo-placeholder">
+                     <label for="edit-photo-input" style="cursor: pointer;">
+                        <i class="fas fa-camera"></i>
+                        <img id="edit-photo-preview" src="#" alt="Foto Preview" style="display:none;">
+                     </label>
+                     <input type="file" id="edit-photo-input" accept="image/*" style="display: none;">
+                 </div>
+            </div>
+             <form id="edit-form">
+                <div class="modal-body modal-form-grid">
+                    <input type="hidden" id="edit-id" name="id"> <div class="form-group-modal">
+                        <label for="edit-nik">NIK</label>
+                        <input type="text" id="edit-nik" name="nik" required>
+                    </div>
+                     <div class="form-group-modal">
+                        <label for="edit-nama">Nama Lengkap</label>
+                        <input type="text" id="edit-nama" name="nama" required>
+                    </div>
+                     <div class="form-group-modal">
+                        <label for="edit-agama">Agama</label>
+                        <input type="text" id="edit-agama" name="agama">
+                    </div>
+                     <div class="form-group-modal">
+                        <label for="edit-ttl">Tempat Tanggal Lahir</label>
+                        <input type="text" id="edit-ttl" name="ttl" placeholder="Contoh: Cirebon, 15 Maret 1945">
+                    </div>
+                    <div class="form-group-modal full-width">
+                        <label for="edit-alamat">Alamat</label>
+                        <input type="text" id="edit-alamat" name="alamat">
+                    </div>
+                     <div class="form-group-modal">
+                        <label for="edit-jk">Jenis Kelamin</label>
+                        <input type="text" id="edit-jk" name="jk" placeholder="Pria / Wanita">
+                    </div>
+                     <div class="form-group-modal">
+                        <label for="edit-status">Status Perkawinan</label>
+                        <input type="text" id="edit-status" name="status" placeholder="Menikah / Duda / Janda / Belum Menikah">
+                    </div>
+                     <div class="form-group-modal full-width">
+                        <label for="edit-pj">Nomor Penanggung Jawab</label>
+                        <input type="text" id="edit-pj" name="pj" placeholder="No Telp (Hubungan - Nama)">
+                    </div>
+                    <div class="form-group-modal full-width">
+                        <label for="edit-kontak-darurat">Alamat Kontak Darurat</label>
+                        <input type="text" id="edit-kontak-darurat" name="kontak_darurat">
+                    </div>
+                     <div class="form-group-modal full-width">
+                        <label for="edit-penyakit">Riwayat Penyakit</label>
+                        <input type="text" id="edit-penyakit" name="penyakit">
+                    </div>
+                     <div class="form-group-modal full-width">
+                        <label for="edit-alergi">Alergi</label>
+                        <input type="text" id="edit-alergi" name="alergi">
+                    </div>
+                     <div class="form-group-modal full-width">
+                        <label for="edit-kebutuhan">Kebutuhan Khusus</label>
+                        <input type="text" id="edit-kebutuhan" name="kebutuhan">
+                    </div>
+                     <div class="form-group-modal full-width">
+                        <label for="edit-obat">Obat Dikonsumsi</label>
+                        <input type="text" id="edit-obat" name="obat">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="modal-action-btn btn-secondary close-modal-btn">Batal</button>
+                    <button type="submit" class="modal-action-btn btn-primary">Kirim</button> </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay confirmation-overlay" id="confirmation-modal-overlay" style="display: none;">
+        <div class="modal-content confirmation-modal">
+            <h4>Apakah Yakin Mengubah Data</h4>
+            <div class="confirmation-buttons">
+                <button class="modal-action-btn btn-primary" id="confirm-yes-btn">Ya</button>
+                <button class="modal-action-btn btn-secondary" id="confirm-no-btn">Tidak</button>
+            </div>
+        </div>
+    </div>
+    <script src="js/admin-script.js"></script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Tambah Data Penghuni Baru</title>
+    <link rel="stylesheet" href="css/admin-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="admin-page">
+    <div class="admin-layout-wrapper">
+        <aside class="admin-sidebar">
+             <div class="sidebar-logo">
+                <img src="../assets/1.png" alt="Logo Panti Wredha">
+            </div>
+            <ul class="sidebar-menu">
+                <li>
+                    <a href="dashboard-admin.html"><i class="fas fa-tachometer-alt"></i> <span>Dashboard</span></a>
+                </li>
+                <li class="has-submenu open">
+                    <a href="#" class="active"><i class="fas fa-users"></i> <span>Manajemen Data Penghuni</span> <i class="fas fa-chevron-down arrow"></i></a>
+                    <ul class="submenu">
+                        <li><a href="data-penghuni.html">Data Penghuni Panti</a></li>
+                        <li><a href="tambah-penghuni.html" class="active-sub">Tambah Data Penghuni Baru</a></li> </ul>
+                </li>
+                 <li class="has-submenu">
+                    <a href="#"><i class="fas fa-hand-holding-heart"></i> <span>Manajemen Distribusi Donasi</span> <i class="fas fa-chevron-down arrow"></i></a>
+                     <ul class="submenu">
+                        <li><a href="#">Riwayat Distribusi Donasi</a></li>
+                        <li><a href="#">Tambah Data Donasi</a></li>
+                        <li><a href="#">Laporan Distribusi</a></li>
+                    </ul>
+                </li>
+                 <li class="has-submenu">
+                    <a href="#"><i class="fas fa-pills"></i> <span>Manajemen Obat-Obatan</span> <i class="fas fa-chevron-down arrow"></i></a>
+                     <ul class="submenu">
+                        <li><a href="#">Data Obat-Obatan</a></li>
+                        <li><a href="#">Tambah Stok Obat</a></li>
+                        <li><a href="#">Ambil Stok Obat</a></li>
+                    </ul>
+                </li>
+            </ul>
+             <div class="sidebar-logout">
+                <a href="login-admin.html"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a>
+            </div>
+        </aside>
+
+         <div class="admin-main-area">
+            <header class="admin-header">
+                 <div class="search-bar">
+                    <input type="text" placeholder="Search Text">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+                <div class="header-actions">
+                    <button class="icon-button notification-button"> <i class="fas fa-bell"></i> </button>
+                    <div class="user-profile">
+                        <span>Hai, Muhammad Zaenal!</span>
+                        <img src="../assets/images/profile-placeholder.png" alt="User Avatar">
+                    </div>
+                </div>
+            </header>
+
+            <main class="admin-main-content">
+                 <div class="content-title">
+                    <h3>Data Penghuni Baru</h3>
+                </div>
+
+                <div class="content-box form-container-box multi-step-form">
+                    <form id="tambah-penghuni-form" action="data-penghuni.html"> <div class="form-step active-step" data-step="1">
+                            <h4>Data Masuk Panti</h4>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="tanggal-masuk">Tanggal Masuk</label>
+                                    <div class="input-with-icon">
+                                         <input type="date" id="tanggal-masuk" name="tanggal-masuk">
+                                         <i class="fas fa-calendar-alt"></i>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="sumber-rujukan">Sumber Rujukan (Keluarga/Dinas sosial)</label>
+                                    <input type="text" id="sumber-rujukan" name="sumber-rujukan">
+                                </div>
+                                 <div class="form-group span-2">
+                                    <label>Upload Foto Penghuni</label>
+                                    <label for="upload-foto" class="file-upload-area">
+                                        <i class="fas fa-camera"></i>
+                                        <span>Klik untuk upload foto</span>
+                                         <input type="file" id="upload-foto" name="upload-foto" accept="image/*" style="display: none;">
+                                         <img id="preview-foto" src="#" alt="Preview Foto" style="display: none; max-width: 100px; margin-top: 10px;"/>
+                                    </label>
+                                </div>
+                                <div class="form-group span-2">
+                                    <label for="catatan">Catatan</label>
+                                    <textarea id="catatan" name="catatan" rows="3"></textarea>
+                                </div>
+                            </div>
+                            <div class="form-navigation">
+                                <button type="button" class="nav-btn next-btn">Selanjutnya <i class="fas fa-chevron-right"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="form-step" data-step="2">
+                             <h4>Data Pribadi</h4>
+                             <div class="form-grid">
+                                <div class="form-group span-2">
+                                    <label for="nama-lengkap">Nama Lengkap</label>
+                                    <input type="text" id="nama-lengkap" name="nama-lengkap">
+                                </div>
+                                 <div class="form-group">
+                                    <label for="nik">NIK</label>
+                                    <input type="text" id="nik" name="nik" maxlength="16">
+                                </div>
+                                <div class="form-group">
+                                    <label for="ttl">Tempat, Tanggal Lahir</label>
+                                    <input type="text" id="ttl" name="ttl" placeholder="Contoh: Purwokerto, 01 Januari 1950">
+                                </div>
+                                <div class="form-group">
+                                    <label for="usia">Usia</label>
+                                    <input type="number" id="usia" name="usia">
+                                </div>
+                                 <div class="form-group">
+                                    <label for="jenis-kelamin">Jenis Kelamin</label>
+                                     <input type="text" id="jenis-kelamin" name="jenis-kelamin" placeholder="Pria / Wanita">
+                                </div>
+                                <div class="form-group">
+                                    <label for="agama">Agama</label>
+                                    <input type="text" id="agama" name="agama">
+                                </div>
+                                <div class="form-group">
+                                    <label for="status-perkawinan">Status Perkawinan</label>
+                                    <input type="text" id="status-perkawinan" name="status-perkawinan">
+                                </div>
+                                <div class="form-group span-2">
+                                    <label for="alamat">Alamat</label>
+                                    <textarea id="alamat" name="alamat" rows="2"></textarea>
+                                </div>
+                             </div>
+                             <div class="form-navigation">
+                                <button type="button" class="nav-btn prev-btn"><i class="fas fa-chevron-left"></i> Sebelumnya</button>
+                                <button type="button" class="nav-btn next-btn">Selanjutnya <i class="fas fa-chevron-right"></i></button>
+                            </div>
+                        </div>
+
+                         <div class="form-step" data-step="3">
+                            <h4>Kontak Darurat</h4>
+                             <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="penanggung-jawab">Penanggung Jawab</label>
+                                    <input type="text" id="penanggung-jawab" name="penanggung-jawab">
+                                </div>
+                                <div class="form-group">
+                                    <label for="hubungan-pj">Hubungan Dengan Penghuni (Anak/Kerabat)</label>
+                                    <input type="text" id="hubungan-pj" name="hubungan-pj">
+                                </div>
+                                <div class="form-group">
+                                    <label for="nomor-telepon-pj">Nomor Telepon</label>
+                                    <input type="tel" id="nomor-telepon-pj" name="nomor-telepon-pj">
+                                </div>
+                                <div class="form-group span-2">
+                                    <label for="alamat-kontak-darurat">Alamat Kontak darurat</label>
+                                    <textarea id="alamat-kontak-darurat" name="alamat-kontak-darurat" rows="2"></textarea>
+                                </div>
+                             </div>
+
+                             <h4 style="margin-top: 30px;">Data Kesehatan</h4>
+                             <div class="form-grid">
+                                 <div class="form-group">
+                                    <label for="riwayat-penyakit">Riwayat Penyakit</label>
+                                    <input type="text" id="riwayat-penyakit" name="riwayat-penyakit">
+                                </div>
+                                <div class="form-group">
+                                    <label for="kebutuhan-khusus">Kebutuhan Khusus</label>
+                                    <input type="text" id="kebutuhan-khusus" name="kebutuhan-khusus">
+                                </div>
+                                <div class="form-group">
+                                    <label for="alergi">Alergi</label>
+                                    <input type="text" id="alergi" name="alergi">
+                                </div>
+                                <div class="form-group">
+                                    <label for="obat-konsumsi">Obat Yang Sedang Dikonsumsi</label>
+                                    <input type="text" id="obat-konsumsi" name="obat-konsumsi">
+                                </div>
+                                 <div class="form-group span-2">
+                                    <label for="status-kesehatan">Status Kesehatan (Optional)</label>
+                                    <textarea id="status-kesehatan" name="status-kesehatan" rows="2"></textarea>
+                                </div>
+                             </div>
+
+                             <div class="form-navigation">
+                                <button type="button" class="nav-btn prev-btn"><i class="fas fa-chevron-left"></i> Sebelumnya</button>
+                                <button type="button" class="form-submit-btn final-submit-btn">Submit</button>
+                            </div>
+                        </div>
+
+                    </form> </div> </main>
+        </div> </div> <div class="modal-overlay confirmation-overlay" id="add-confirmation-modal-overlay" style="display: none;">
+        <div class="modal-content confirmation-modal">
+            <h4>Apakah Yakin Menambah Data</h4>
+            <div class="confirmation-buttons">
+                <button class="modal-action-btn btn-primary" id="confirm-add-yes-btn">Ya</button>
+                <button class="modal-action-btn btn-secondary" id="confirm-add-no-btn">Tidak</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/admin-script.js"></script>
+</body>
+</html>

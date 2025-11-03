@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Tambah Stok Obat</title>
+    <link rel="stylesheet" href="css/admin-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="admin-page">
+    <div class="admin-layout-wrapper">
+        <aside class="admin-sidebar">
+            <div class="sidebar-logo">
+                <img src="../assets/1.png" alt="Logo Panti Wredha"> </div>
+            <ul class="sidebar-menu">
+                <li>
+                    <a href="dashboard-admin.html"><i class="fas fa-tachometer-alt"></i> <span>Dashboard</span></a>
+                </li>
+                <li class="has-submenu"> <a href="#"><i class="fas fa-users"></i> <span>Manajemen Data Penghuni</span> <i class="fas fa-chevron-down arrow"></i></a>
+                    <ul class="submenu">
+                        <li><a href="data-penghuni.html">Data Penghuni Panti</a></li>
+                        <li><a href="tambah-penghuni.html">Tambah Data Penghuni Baru</a></li>
+                    </ul>
+                </li>
+                <li class="has-submenu"> <a href="#"><i class="fas fa-hand-holding-heart"></i> <span>Manajemen Distribusi Donasi</span> <i class="fas fa-chevron-down arrow"></i></a>
+                     <ul class="submenu">
+                        <li><a href="riwayat-donasi.html">Riwayat Distribusi Donasi</a></li>
+                        <li><a href="tambah-donasi.html">Tambah Data Donasi</a></li>
+                        <li><a href="#">Laporan Distribusi</a></li>
+                    </ul>
+                </li>
+                 <li class="has-submenu open"> <a href="#" class="active"><i class="fas fa-pills"></i> <span>Manajemen Obat-Obatan</span> <i class="fas fa-chevron-down arrow"></i></a>
+                     <ul class="submenu">
+                        <li><a href="data-obat.html">Data Obat-Obatan</a></li>
+                        <li><a href="tambah-stok-obat.html" class="active-sub">Tambah Stok Obat</a></li> <li><a href="ambil-stok-obat.html">Ambil Stok Obat</a></li>
+                    </ul>
+                </li>
+            </ul>
+            <div class="sidebar-logout">
+                <a href="login-admin.html"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a>
+            </div>
+        </aside>
+
+        <div class="admin-main-area">
+            <header class="admin-header">
+                 <div class="search-bar">
+                    <input type="text" placeholder="Search Text">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+                <div class="header-actions">
+                    <button class="icon-button notification-button"> <i class="fas fa-bell"></i> </button>
+                    <div class="user-profile">
+                        <span>Hai, Muhammad Zaenal!</span> <img src="../assets/images/profile-placeholder.png" alt="User Avatar"> </div>
+                </div>
+            </header>
+
+            <main class="admin-main-content">
+                 <div class="content-title">
+                    <h3>Tambah Stok Obat</h3>
+                </div>
+
+                <div class="content-box form-container-box">
+                    <h4>Detail Obat Masuk</h4>
+                    <form id="tambah-obat-form" action="data-obat.html"> <div class="message-box error" style="display: none;">
+                           Gagal menambahkan stok obat. Silakan periksa kembali isian Anda.
+                         </div>
+
+                        <div class="form-grid"> <div class="form-group">
+                                <label for="nama-obat">Nama Obat</label>
+                                <input type="text" id="nama-obat" name="nama-obat" placeholder="Contoh: Paracetamol 500mg" required>
+                                </div>
+                            <div class="form-group">
+                                <label for="kategori-obat">Kategori Obat</label>
+                                <input type="text" id="kategori-obat" name="kategori-obat" placeholder="Contoh: Analgesik, Antibiotik">
+                                </div>
+                             <div class="form-group">
+                                <label for="satuan-obat">Satuan</label>
+                                <input type="text" id="satuan-obat" name="satuan-obat" placeholder="Contoh: Tablet, Kapsul, Botol, Strip" required>
+                                </div>
+                             <div class="form-group">
+                                <label for="jumlah-masuk">Jumlah Masuk</label>
+                                <input type="number" id="jumlah-masuk" name="jumlah-masuk" required min="1">
+                            </div>
+                             <div class="form-group">
+                                <label for="tanggal-masuk-obat">Tanggal Masuk</label>
+                                <div class="input-with-icon">
+                                    <input type="date" id="tanggal-masuk-obat" name="tanggal-masuk-obat" required>
+                                    <i class="fas fa-calendar-alt"></i>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="tanggal-kadaluarsa">Tanggal Kadaluarsa (Opsional)</label>
+                                 <div class="input-with-icon">
+                                    <input type="date" id="tanggal-kadaluarsa" name="tanggal-kadaluarsa">
+                                    <i class="fas fa-calendar-times"></i>
+                                </div>
+                            </div>
+                             <div class="form-group span-2">
+                                <label for="sumber-obat">Sumber Obat (Donatur/Pembelian)</label>
+                                <input type="text" id="sumber-obat" name="sumber-obat">
+                            </div>
+                            <div class="form-group span-2">
+                                <label for="keterangan-obat">Keterangan (Opsional)</label>
+                                <textarea id="keterangan-obat" name="keterangan-obat" rows="3"></textarea>
+                            </div>
+                             <div class="form-group span-2"> <label>Bukti Masuk (Nota/Foto - Opsional)</label>
+                                <label for="bukti-obat" class="file-upload-area small">
+                                    <i class="fas fa-receipt"></i>
+                                    <span class="file-upload-text">Unggah Bukti</span>
+                                     <input type="file" id="bukti-obat" name="bukti-obat" accept="image/*,application/pdf" style="display: none;">
+                                     <img id="preview-bukti-obat" src="#" alt="Preview Bukti" style="display: none;"/>
+                                </label>
+                            </div>
+                        </div> <div class="form-actions">
+                             <button type="button" class="form-submit-btn confirm-submit-obat-btn">Submit</button>
+                        </div>
+                    </form>
+                </div> </main>
+        </div> </div> <div class="modal-overlay confirmation-overlay" id="add-obat-confirmation-modal" style="display: none;">
+        <div class="modal-content confirmation-modal">
+            <h4>Apakah Yakin Menambah Stok Obat</h4>
+            <div class="confirmation-buttons">
+                <button class="modal-action-btn btn-primary" id="confirm-obat-yes-btn">Ya</button>
+                <button class="modal-action-btn btn-secondary" id="confirm-obat-no-btn">Tidak</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/admin-script.js"></script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Tambah Data Donasi</title>
+    <link rel="stylesheet" href="css/admin-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="admin-page">
+    <div class="admin-layout-wrapper">
+        <aside class="admin-sidebar">
+            <div class="sidebar-logo">
+                <img src="../assets/1.png" alt="Logo Panti Wredha"> </div>
+            <ul class="sidebar-menu">
+                <li>
+                    <a href="dashboard-admin.html"><i class="fas fa-tachometer-alt"></i> <span>Dashboard</span></a>
+                </li>
+                <li class="has-submenu"> <a href="#"><i class="fas fa-users"></i> <span>Manajemen Data Penghuni</span> <i class="fas fa-chevron-down arrow"></i></a>
+                    <ul class="submenu">
+                        <li><a href="data-penghuni.html">Data Penghuni Panti</a></li>
+                        <li><a href="tambah-penghuni.html">Tambah Data Penghuni Baru</a></li>
+                    </ul>
+                </li>
+                <li class="has-submenu open"> <a href="#" class="active"><i class="fas fa-hand-holding-heart"></i> <span>Manajemen Distribusi Donasi</span> <i class="fas fa-chevron-down arrow"></i></a>
+                     <ul class="submenu">
+                        <li><a href="riwayat-donasi.html">Riwayat Distribusi Donasi</a></li>
+                        <li><a href="tambah-donasi.html" class="active-sub">Tambah Data Donasi</a></li> <li><a href="#">Laporan Distribusi</a></li>
+                    </ul>
+                </li>
+                 <li class="has-submenu"> <a href="#"><i class="fas fa-pills"></i> <span>Manajemen Obat-Obatan</span> <i class="fas fa-chevron-down arrow"></i></a>
+                     <ul class="submenu">
+                        <li><a href="#">Data Obat-Obatan</a></li>
+                        <li><a href="#">Tambah Stok Obat</a></li>
+                        <li><a href="#">Ambil Stok Obat</a></li>
+                    </ul>
+                </li>
+            </ul>
+            <div class="sidebar-logout">
+                <a href="login-admin.html"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a>
+            </div>
+        </aside>
+
+        <div class="admin-main-area">
+            <header class="admin-header">
+                 <div class="search-bar">
+                    <input type="text" placeholder="Search Text">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+                <div class="header-actions">
+                    <button class="icon-button notification-button"> <i class="fas fa-bell"></i> </button>
+                    <div class="user-profile">
+                        <span>Hai, Muhammad Zaenal!</span> <img src="../assets/images/profile-placeholder.png" alt="User Avatar"> </div>
+                </div>
+            </header>
+
+            <main class="admin-main-content">
+                 <div class="content-title">
+                    <h3>Tambah Donasi</h3>
+                </div>
+
+                <div class="content-box form-container-box"> <h4>Data Distribusi</h4>
+                    <form id="tambah-donasi-form" action="riwayat-donasi.html"> <div class="message-box error" style="display: none;">
+                           Gagal menambahkan data donasi. Silakan periksa kembali isian Anda.
+                         </div>
+
+                        <div class="form-layout-simple"> <div class="form-group">
+                                <label for="donatur">Donatur</label>
+                                <input type="text" id="donatur" name="donatur" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="jenis-bantuan">Jenis Bantuan</label>
+                                <input type="text" id="jenis-bantuan" name="jenis-bantuan" placeholder="Contoh: Barang / Tunai" required>
+                                </div>
+                            <div class="form-group">
+                                <label for="detail-bantuan">Detail Bantuan</label>
+                                <input type="text" id="detail-bantuan" name="detail-bantuan" placeholder="Contoh: Sembako, Uang Tunai, Kursi Roda" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="jumlah">Jumlah</label>
+                                <input type="text" id="jumlah" name="jumlah" placeholder="Contoh: 1 Paket / 1.000.000 / 5 buah" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="tanggal-distribusi">Tanggal Distribusi</label>
+                                <div class="input-with-icon">
+                                    <input type="date" id="tanggal-distribusi" name="tanggal-distribusi" required>
+                                    <i class="fas fa-calendar-alt"></i>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="status">Status</label>
+                                <input type="text" id="status" name="status" placeholder="Contoh: Langsung / Tidak Langsung" required>
+                                </div>
+                            <div class="form-group">
+                                <label for="petugas">Petugas</label>
+                                <input type="text" id="petugas" name="petugas" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Bukti Penerimaan</label>
+                                <label for="bukti-penerimaan" class="file-upload-area small"> <i class="fas fa-camera"></i>
+                                    <span class="file-upload-text">*Unggah Gambar</span>
+                                     <input type="file" id="bukti-penerimaan" name="bukti-penerimaan" accept="image/*" style="display: none;">
+                                     <img id="preview-bukti" src="#" alt="Preview Bukti" style="display: none;"/>
+                                </label>
+                            </div>
+                        </div> <div class="form-actions">
+                             <button type="button" class="form-submit-btn confirm-submit-btn">Submit</button>
+                        </div>
+                    </form>
+                </div> </main>
+        </div> </div> <div class="modal-overlay confirmation-overlay" id="add-donasi-confirmation-modal" style="display: none;">
+        <div class="modal-content confirmation-modal">
+            <h4>Apakah Yakin Menambah Data Distribusi Donasi</h4>
+            <div class="confirmation-buttons">
+                <button class="modal-action-btn btn-primary" id="confirm-donasi-yes-btn">Ya</button>
+                <button class="modal-action-btn btn-secondary" id="confirm-donasi-no-btn">Tidak</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/admin-script.js"></script>
+</body>
+</html>

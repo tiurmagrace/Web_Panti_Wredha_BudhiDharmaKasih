@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Sign In</title>
+    <link rel="stylesheet" href="css/admin-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="admin-auth-page">
+
+    <div class="auth-wrapper">
+        <div class="auth-image-side" style="background-image: url('../assets/images/ilustrasi-yesus.jpg');">
+            </div>
+        <div class="auth-form-side">
+            <div class="auth-form-box">
+                <h2>Sign In</h2>
+                <form action="dashboard-admin.html"> <div class="auth-input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" placeholder="Username / Email" required>
+                    </div>
+                    <div class="auth-input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" placeholder="Password" required>
+                        <span class="toggle-password"><i class="fas fa-eye-slash"></i></span>
+                    </div>
+                    <div class="auth-options">
+                        <a href="lupa-password-admin.html">Lupa Kata Sandi?</a>
+                    </div>
+                    <button type="submit" class="auth-btn">Login</button>
+                    <p class="auth-switch-link">Belum Punya Akun? <a href="signup-admin.html">Daftar Sekarang</a></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.querySelectorAll('.toggle-password').forEach(span => {
+            span.addEventListener('click', function() {
+                const input = this.previousElementSibling;
+                const icon = this.querySelector('i');
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    icon.classList.remove('fa-eye-slash');
+                    icon.classList.add('fa-eye');
+                } else {
+                    input.type = 'password';
+                    icon.classList.remove('fa-eye');
+                    icon.classList.add('fa-eye-slash');
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

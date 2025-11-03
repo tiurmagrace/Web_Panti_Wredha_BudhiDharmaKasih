@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Data Obat-Obatan</title>
+    <link rel="stylesheet" href="css/admin-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="admin-page">
+    <div class="admin-layout-wrapper">
+        <aside class="admin-sidebar">
+            <div class="sidebar-logo">
+                <img src="../assets/1.png" alt="Logo Panti Wredha"> </div>
+            <ul class="sidebar-menu">
+                <li>
+                    <a href="dashboard-admin.html"><i class="fas fa-tachometer-alt"></i> <span>Dashboard</span></a>
+                </li>
+                <li class="has-submenu"> <a href="#"><i class="fas fa-users"></i> <span>Manajemen Data Penghuni</span> <i class="fas fa-chevron-down arrow"></i></a>
+                    <ul class="submenu">
+                        <li><a href="data-penghuni.html">Data Penghuni Panti</a></li>
+                        <li><a href="tambah-penghuni.html">Tambah Data Penghuni Baru</a></li>
+                    </ul>
+                </li>
+                <li class="has-submenu"> <a href="#"><i class="fas fa-hand-holding-heart"></i> <span>Manajemen Distribusi Donasi</span> <i class="fas fa-chevron-down arrow"></i></a>
+                     <ul class="submenu">
+                        <li><a href="riwayat-donasi.html">Riwayat Distribusi Donasi</a></li>
+                        <li><a href="tambah-donasi.html">Tambah Data Donasi</a></li>
+                        <li><a href="#">Laporan Distribusi</a></li>
+                    </ul>
+                </li>
+                 <li class="has-submenu open"> <a href="#" class="active"><i class="fas fa-pills"></i> <span>Manajemen Obat-Obatan</span> <i class="fas fa-chevron-down arrow"></i></a>
+                     <ul class="submenu">
+                        <li><a href="data-obat.html" class="active-sub">Data Obat-Obatan</a></li> <li><a href="tambah-stok-obat.html">Tambah Stok Obat</a></li> <li><a href="ambil-stok-obat.html">Ambil Stok Obat</a></li> </ul>
+                </li>
+            </ul>
+            <div class="sidebar-logout">
+                <a href="login-admin.html"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a>
+            </div>
+        </aside>
+
+        <div class="admin-main-area">
+            <header class="admin-header">
+                 <div class="search-bar">
+                    <input type="text" placeholder="Search Text">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+                <div class="header-actions">
+                    <button class="icon-button notification-button"> <i class="fas fa-bell"></i> </button>
+                    <div class="user-profile">
+                        <span>Hai, Muhammad Zaenal!</span> <img src="../assets/images/profile-placeholder.png" alt="User Avatar"> </div>
+                </div>
+            </header>
+
+            <main class="admin-main-content">
+                 <div class="content-title">
+                    <h3>Data Obat-Obatan Panti</h3>
+                </div>
+
+                <div class="content-box">
+                    <div class="table-toolbar">
+                        <a href="tambah-stok-obat.html" class="btn-add-data">
+                            <i class="fas fa-plus"></i> Tambah Stok Obat
+                        </a>
+                         <a href="ambil-stok-obat.html" class="btn-action-secondary" style="margin-left: 10px;"> <i class="fas fa-minus"></i> Ambil Stok Obat
+                        </a>
+                        <div class="search-filter-bar filter-right">
+                            <input type="text" placeholder="Cari Nama Obat atau Kategori">
+                            <button class="btn-search">Cari</button>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="data-table medicine-table"> <thead>
+                                <tr>
+                                    <th>No</th>
+                                    <th>Nama Obat</th>
+                                    <th>Kategori</th>
+                                    <th>Satuan</th>
+                                    <th>Stok Awal</th>
+                                    <th>Masuk</th>
+                                    <th>Keluar</th>
+                                    <th>Stok Akhir</th>
+                                    <th>Tgl Kadaluarsa</th>
+                                    <th>Status</th> <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>Paracetamol 500mg</td>
+                                    <td>Analgesik</td>
+                                    <td>Tablet</td>
+                                    <td>100</td>
+                                    <td>50</td> <td>30</td> <td>120</td> <td>12/12/2026</td>
+                                    <td class="status-ok">Aman</td> <td class="action-icons">
+                                        <a href="#" title="Edit Data Obat"><i class="fas fa-edit"></i></a>
+                                        <a href="#" title="Lihat Riwayat Masuk/Keluar"><i class="fas fa-history"></i></a>
+                                    </td>
+                                </tr>
+                                 <tr>
+                                    <td>2</td>
+                                    <td>Amoxicillin 500mg</td>
+                                    <td>Antibiotik</td>
+                                    <td>Kapsul</td>
+                                    <td>50</td>
+                                    <td>0</td>
+                                    <td>45</td>
+                                    <td>5</td>
+                                    <td>01/06/2026</td>
+                                    <td class="status-warning">Hampir Habis</td> <td class="action-icons">
+                                        <a href="#" title="Edit Data Obat"><i class="fas fa-edit"></i></a>
+                                        <a href="#" title="Lihat Riwayat Masuk/Keluar"><i class="fas fa-history"></i></a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>OBH Combi Batuk Flu</td>
+                                    <td>Obat Batuk</td>
+                                    <td>Botol (100ml)</td>
+                                    <td>20</td>
+                                    <td>10</td>
+                                    <td>5</td>
+                                    <td>25</td>
+                                    <td>30/09/2025</td>
+                                    <td class="status-ok">Aman</td>
+                                    <td class="action-icons">
+                                        <a href="#" title="Edit Data Obat"><i class="fas fa-edit"></i></a>
+                                        <a href="#" title="Lihat Riwayat Masuk/Keluar"><i class="fas fa-history"></i></a>
+                                    </td>
+                                </tr>
+                                 <tr>
+                                    <td>4</td>
+                                    <td>Betadine Sol 15ml</td>
+                                    <td>Antiseptik</td>
+                                    <td>Botol</td>
+                                    <td>30</td>
+                                    <td>0</td>
+                                    <td>5</td>
+                                    <td>25</td>
+                                    <td>N/A</td> <td class="status-ok">Aman</td>
+                                    <td class="action-icons">
+                                        <a href="#" title="Edit Data Obat"><i class="fas fa-edit"></i></a>
+                                        <a href="#" title="Lihat Riwayat Masuk/Keluar"><i class="fas fa-history"></i></a>
+                                    </td>
+                                </tr>
+                                 <tr>
+                                    <td>5</td>
+                                    <td>Vitamin C IPI</td>
+                                    <td>Vitamin</td>
+                                    <td>Pot (50 tab)</td>
+                                    <td>10</td>
+                                    <td>20</td>
+                                    <td>8</td>
+                                    <td>22</td>
+                                    <td>02/02/2027</td>
+                                     <td class="status-ok">Aman</td>
+                                    <td class="action-icons">
+                                        <a href="#" title="Edit Data Obat"><i class="fas fa-edit"></i></a>
+                                        <a href="#" title="Lihat Riwayat Masuk/Keluar"><i class="fas fa-history"></i></a>
+                                    </td>
+                                </tr>
+                               </tbody>
+                        </table>
+                    </div> </div> </main>
+        </div> </div> <script src="js/admin-script.js"></script>
+</body>
+</html>
